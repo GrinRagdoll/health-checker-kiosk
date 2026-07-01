@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Self-Check Kiosk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>HealthCraft</h1>
+        <p>Quick, private Body Mass Index (BMI) assessment!.</p>
+    </header>
+
+    <main>
+        <section class="card-container">
+            <section class="form-section">
+                <h2>Enter Your Details</h2>
+                <form id="bmiForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="1" max="120" required placeholder="21">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex" required>
+                            <option value="">Select...</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" min="1" step="0.1" required placeholder="65">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" min="1" step="0.1" required placeholder="170">
+                    </div>
+
+                    <button type="submit" id="submitBtn">Check My BMI</button>
+                    <button type="reset" id="resetBtn">Clear Form</button>
+                </form>
+            </section>
+
+            <section class="result-section">
+                <h2>Assessment Result</h2>
+                <div id="resultCard" class="result-card hidden">
+                    <h3 id="resultName"></h3>
+                    <div class="bmi-badge">
+                        <span id="resultBmiValue">--.-</span>
+                        <small>BMI</small>
+                    </div>
+                    <h4 id="resultCategory"></h4>
+                    <p id="resultMessage"></p>
+                </div>
+                <div id="placeholderText" class="placeholder-text">
+                    <p>Submit the form to generate your health report card.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Elijah Amor L. Barreno made this website.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
